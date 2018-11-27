@@ -74,6 +74,14 @@ If we want to override existing versions, we can use the `FORCE` environment var
 FORCE=true REGISTRY=http://localhost:8081/repository/npm-private/ npm run lerna:publish
 ```
 
+### Publishing a single package
+
+A single package can be published directly adding he registry as command line parameter:
+
+```
+npm publish --registry=http://localhost:8081/repository/npm-private/
+```
+
 ## Running the examples
 
 We can run the following command to install dependencies and run scripts from the examples:
