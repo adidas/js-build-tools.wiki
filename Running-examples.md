@@ -19,6 +19,15 @@ docker run -dit --name nexus -p 8081:8081 sonatype/nexus3
 
 To login we can use the default admin credentials `admin`/`admin123`.
 
+_Note:_ if the login is invalid, the password has to be read from the `nexus` Docker volume:
+
+```
+docker exec -it nexus sh
+cat /nexus-data/admin.password
+```
+
+Once the password is set, the wizard will ask for a new password (our recommendation is to use `admin123` to be able to reuse the `auth` value of the `.npmrc` configuration file).
+
 ## Setting up a private npm registry
 
 In nexus, navigate to [#/admin/repository/repositories](http://localhost:8081/#admin/repository/repositories)
