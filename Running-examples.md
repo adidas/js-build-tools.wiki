@@ -50,8 +50,8 @@ All we need to do is select the two registries we just created from _Availables_
 In order to work with the registry, we will need to create a `.npmrc` file like the following:
 
 ```
-registry=http://localhost:8081/repository/npm-virtual/
-email=any@email.com
+registry=http://localhost:8081/repository/npm-private/
+email=admin@example.com
 _auth=YWRtaW46YWRtaW4xMjM=
 always-auth=true
 ```
@@ -68,7 +68,7 @@ It should be located either at the root of the project or at `$HOME/.npmrc`.
 To check which packages would be published in dry run mode, we can run:
 
 ```
-DRY_RUN=true npm run lerna:publish
+npm run lerna:publish -- --dry-run
 ```
 
 Additionally, if we want to publish against another registry, we can specify so by running:
