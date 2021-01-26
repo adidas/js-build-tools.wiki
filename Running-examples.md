@@ -74,18 +74,20 @@ npm run lerna:publish -- --dry-run
 Additionally, if we want to publish against another registry, we can specify so by running:
 
 ```
-REGISTRY=http://localhost:8081/repository/npm-private/ npm run lerna:publish
+npm run lerna:publish -- --registry http://localhost:8081/repository/npm-private/
+# or
+npm run lerna:publish:dev
 ```
 
-If we want to override existing versions, we can use the `FORCE` environment variable, e.g:
+If we want to override existing versions, we can use the `force` flag, e.g:
 
 ```
-FORCE=true REGISTRY=http://localhost:8081/repository/npm-private/ npm run lerna:publish
+npm run lerna:publish -- --force --registry http://localhost:8081/repository/npm-private/ 
 ```
 
 ### Publishing a single package
 
-A single package can be published directly adding he registry as command line parameter:
+A single package can be published directly adding the registry as command line parameter:
 
 ```
 npm publish --registry=http://localhost:8081/repository/npm-private/
